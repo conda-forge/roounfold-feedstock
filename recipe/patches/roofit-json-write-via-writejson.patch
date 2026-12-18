@@ -1,0 +1,11 @@
+--- a/src/RooFitUnfold.cxx
++++ b/src/RooFitUnfold.cxx
+@@ -1021,7 +1021,7 @@
+ 
+    // Convert the JSON configuration to a string
+    std::stringstream ss;
+-   ss << root;
++   root.writeJSON(ss);
+    return ss.str();
+ }
+ 

@@ -19,8 +19,11 @@ source:
     # overrides only loses an optimisation hint on older ROOT. RooUnfold!96, open upstream.
     - patches/roofit-remove-obsolete-cache-hooks.patch
     # ROOT 6.42 dropped operator<<(std::ostream&, JSONNode const&); writeJSON() exists
-    # in every supported ROOT. Not yet sent upstream.
+    # in every supported ROOT. RooUnfold!97, open upstream.
     - patches/roofit-json-write-via-writejson.patch
+    # RooUnfoldHelpers.h includes RooUnfoldHelpers.tpp, which was not installed; ROOT 6.42
+    # parses the installed headers at runtime and fails without it. RooUnfold!93, open upstream.
+    - patches/install-tpp-headers.patch
 
 build:
   number: 11

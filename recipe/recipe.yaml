@@ -15,9 +15,18 @@ source:
     - patches/roofit-json-optional-components.patch
     - patches/fix-so-import-for-osx.patch
     - patches/fix-aarch64-createhist-symbol.patch
+    # ROOT 6.42 removed RooAbsArg::CacheMode and setCacheAndTrackHints; dropping the
+    # overrides only loses an optimisation hint on older ROOT. RooUnfold!96, open upstream.
+    - patches/roofit-remove-obsolete-cache-hooks.patch
+    # ROOT 6.42 dropped operator<<(std::ostream&, JSONNode const&); writeJSON() exists
+    # in every supported ROOT. RooUnfold!97, open upstream.
+    - patches/roofit-json-write-via-writejson.patch
+    # RooUnfoldHelpers.h includes RooUnfoldHelpers.tpp, which was not installed; ROOT 6.42
+    # parses the installed headers at runtime and fails without it. RooUnfold!93, open upstream.
+    - patches/install-tpp-headers.patch
 
 build:
-  number: 10
+  number: 11
   skip:
     - win
   script:

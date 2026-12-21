@@ -1,0 +1,26 @@
+From 400f3fc8c89469c1863b682c7f1208e6d4e07fbc Mon Sep 17 00:00:00 2001
+From: Andre Sailer <andre.philippe.sailer@cern.ch>
+Date: Tue, 7 Jul 2026 13:30:26 +0200
+Subject: [PATCH] Headers: also install .tpp files, fixes
+ https://gitlab.cern.ch/RooUnfold/RooUnfold/-/work_items/33
+
+---
+ cmake/source.cmake | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/cmake/source.cmake b/cmake/source.cmake
+index db8a582..1f5084c 100644
+--- a/cmake/source.cmake
++++ b/cmake/source.cmake
+@@ -12,7 +12,7 @@ file(GLOB RooUnfoldExecSources test/src/RooUnfoldTest.cxx test/src/RooUnfoldTest
+ file(GLOB RooUnfoldUnitTests test/*.cxx)
+ 
+ # for installing header files in separate (sub)directories
+-file(GLOB RooUnfoldHeadersOnly ${ROOUNFOLD_HEADER_DIR}/*.h)
++file(GLOB RooUnfoldHeadersOnly ${ROOUNFOLD_HEADER_DIR}/*.h ${ROOUNFOLD_HEADER_DIR}/*.tpp)
+ file(GLOB TUnfoldHeaders ${ROOUNFOLD_HEADER_DIR}/RooUnfold/TUnfold/*.h)
+ 
+ if(RooUnfoldEnableProfiling)
+-- 
+2.55.0
+
